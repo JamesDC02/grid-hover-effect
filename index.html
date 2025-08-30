@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="cards">
+        <div class="card">
+            <div class="card-content">
+                <h2 class="subHeading">title</h2>
+                <p class="paragraph">this is where the paragraph would go</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-content"></div>
+        </div>
+        <div class="card">
+            <div class="card-content"></div>
+        </div>
+        <div class="card">
+            <div class="card-content"></div>
+        </div>
+        <div class="card">
+            <div class="card-content"></div>
+        </div>
+        <div class="card">
+            <div class="card-content"></div>
+        </div>
+    </div>
+    
+    <script>
+        const cards = document.querySelectorAll(".card");
+        const wrapper = document.querySelector(".cards");
+
+        wrapper.addEventListener("mousemove", function (event) {
+            cards.forEach((card) => {
+                const rect = card.getBoundingClientRect();
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                card.style.background = `radial-gradient(960px circle at ${x}px ${y}px, rgba(106, 0, 255, 0.9), transparent 15%)`
+            })
+        })
+    </script>
+
+</body>
+</html>
